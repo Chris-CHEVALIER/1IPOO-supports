@@ -228,191 +228,56 @@ l'an prochain.</code></pre>
   </section>
 
   <section class="haut">
-    <h2>Les conditions</h2>
+    <h2>Conditions, boucles et fonctions</h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre data-titre="grades.cpp"><code class="language-cpp" data-trim>
+        <pre data-titre="basics.cpp"><code class="language-cpp" data-trim>
 #include &lt;iostream&gt;
-using namespace std;
-
-int main() {
-    int grade = 14;
-    if (grade &gt;= 16) {
-        cout &lt;&lt; "Très bien" &lt;&lt; endl;
-    } else if (grade &gt;= 10 &amp;&amp; grade &lt; 16) {
-        cout &lt;&lt; "Admis" &lt;&lt; endl;
-    } else {
-        cout &lt;&lt; "Ajourné" &lt;&lt; endl;
-    }
-    return 0;
-}
-        </code></pre>
-        <div>
-          <ul class="dense">
-            <li>La condition s'écrit <strong>entre parenthèses</strong>, le bloc entre <strong>accolades</strong></li>
-            <li><code>elif</code> devient <code>else if</code></li>
-            <li><code>and</code>, <code>or</code> et <code>not</code> deviennent <code>&amp;&amp;</code>, <code>||</code> et <code>!</code></li>
-            <li>Les comparaisons ne changent pas : <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;=</code>…</li>
-          </ul>
-          <pre class="terminal mini" data-titre="Terminal" data-sortie="grades.cpp"><code class="nohighlight" data-noescape>Admis</code></pre>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="haut">
-    <h2>Les boucles</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre data-titre="loops.cpp"><code class="language-cpp" data-trim>
-#include &lt;iostream&gt;
-using namespace std;
-
-int main() {
-    for (int week = 1; week &lt;= 3; week++) {
-        cout &lt;&lt; "Semaine " &lt;&lt; week &lt;&lt; endl;
-    }
-
-    int credits = 0;
-    while (credits &lt; 6) {
-        credits = credits + 2;
-    }
-    cout &lt;&lt; credits &lt;&lt; " crédits" &lt;&lt; endl;
-    return 0;
-}
-        </code></pre>
-        <div>
-          <ul class="dense">
-            <li><code>for</code> a trois parties : le départ, la condition pour continuer, le pas. Ici, comme <code>for week in range(1, 4)</code></li>
-            <li><code>week++</code> ajoute 1 à <code>week</code></li>
-            <li><code>while</code> fonctionne comme en Python</li>
-          </ul>
-          <pre class="terminal mini" data-titre="Terminal" data-sortie="loops.cpp"><code class="nohighlight" data-noescape>Semaine 1
-Semaine 2
-Semaine 3
-6 crédits</code></pre>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="haut">
-    <h2>Des fonctions typées</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre data-titre="average.cpp"><code class="language-cpp" data-trim>
-#include &lt;iostream&gt;
-#include &lt;string&gt;
 using namespace std;
 
 double average(double a, double b) {
     return (a + b) / 2;
 }
 
-void greet(string name) {
-    cout &lt;&lt; "Bienvenue, " &lt;&lt; name &lt;&lt; " !" &lt;&lt; endl;
-}
-
 int main() {
-    greet("Chris");
-    cout &lt;&lt; average(12, 15) &lt;&lt; endl;
+    double grade = average(12, 15);
+    if (grade &gt;= 10 &amp;&amp; grade &lt; 20) {
+        cout &lt;&lt; "Admis" &lt;&lt; endl;
+    } else {
+        cout &lt;&lt; "Ajourné" &lt;&lt; endl;
+    }
+    for (int week = 1; week &lt;= 3; week++) {
+        cout &lt;&lt; "Semaine " &lt;&lt; week &lt;&lt; endl;
+    }
     return 0;
 }
         </code></pre>
         <div>
-          <ul class="dense">
-            <li>Le type de retour s'écrit <strong>devant</strong> le nom de la fonction, le type de chaque paramètre devant le paramètre</li>
-            <li><code>void</code> : la fonction ne renvoie rien</li>
-            <li>Une fonction doit être écrite <strong>avant</strong> d'être appelée, ici au-dessus de <code>main</code></li>
+          <table class="dense">
+            <tr><th>Python</th><th>C++</th></tr>
+            <tr><td><code>def f(a):</code></td><td><code>double f(double a)</code></td></tr>
+            <tr><td><code>elif</code></td><td><code>else if</code></td></tr>
+            <tr><td><code>and or not</code></td><td><code>&amp;&amp; || !</code></td></tr>
+            <tr><td><code>range(1, 4)</code></td><td><code>w = 1; w &lt;= 3; w++</code></td></tr>
+          </table>
+          <pre class="terminal mini" data-titre="Terminal" data-sortie="basics.cpp"><code class="nohighlight" data-noescape>Admis
+Semaine 1
+Semaine 2
+Semaine 3</code></pre>
+          <ul class="legende-code">
+            <li>Fonction écrite avant son appel. <code>7 / 2</code> vaut <code>3</code> (division entière)</li>
           </ul>
-          <pre class="terminal mini" data-titre="Terminal" data-sortie="average.cpp"><code class="nohighlight" data-noescape>Bienvenue, Chris !
-13.5</code></pre>
-          <div class="encadre marine petit">Entre deux entiers, <code>/</code> fait une <strong>division entière</strong> : <code>7 / 2</code> vaut <code>3</code> (<code>7 // 2</code> en Python).</div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="haut">
-    <h2>Qu'affiche ce programme ?</h2>
-    <div class="corps">
-      <div class="colonnes code-double">
-        <pre data-titre="quiz_1.cpp (1/2)"><code class="language-cpp" data-trim>
-#include &lt;iostream&gt;
-using namespace std;
-
-int bonus(int grade) {
-    if (grade &gt; 18) {
-        return 0;
-    }
-    return 2;
-}
-        </code></pre>
-        <div>
-          <pre data-titre="quiz_1.cpp (2/2)"><code class="language-cpp" data-trim>
-int main() {
-    int total = 0;
-    for (int i = 0; i &lt; 4; i++) {
-        total = total + i;
-    }
-    cout &lt;&lt; total &lt;&lt; endl;
-    cout &lt;&lt; 9 / 4 &lt;&lt; endl;
-    cout &lt;&lt; 17 + bonus(17) &lt;&lt; endl;
-    return 0;
-}
-          </code></pre>
-          <div class="reponse fragment"><code>6</code> : <code>i</code> vaut 0, 1, 2 puis 3, donc 0 + 1 + 2 + 3</div>
-          <div class="reponse fragment"><code>2</code> : division entière entre deux <code>int</code></div>
-          <div class="reponse fragment"><code>19</code> : 17 n'est pas supérieur à 18, <code>bonus</code> renvoie 2</div>
-        </div>
-      </div>
-      <pre class="terminal" data-sortie="quiz_1.cpp" style="display: none;"><code class="nohighlight" data-noescape>6
-2
-19</code></pre>
     </div>
     <aside class="notes">
-      Laisser 30 secondes, faire répondre à l'oral (ou dans le chat pour Versailles), puis révéler ligne par ligne.
+      Rappel rapide : ils connaissent tout cela en Python. Insister sur le type de retour, les accolades et la division entière.
     </aside>
   </section>
-
-  <!-- ================================================================== -->
-  <!-- #2 CLASSES ET OBJETS                                               -->
-  <!-- ================================================================== -->
   <section data-layout="section">
     <div class="numero">#2</div>
     <h2>Classes et objets</h2>
     <div class="sous-titre">Classes et objets</div>
-  </section>
-
-  <section>
-    <h2>Un objet, vous en avez déjà utilisé</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <div>
-          <pre data-titre="string_object.cpp"><code class="language-cpp" data-trim>
-#include &lt;iostream&gt;
-#include &lt;string&gt;
-using namespace std;
-
-int main() {
-    string course = "Programmation objet";
-    cout &lt;&lt; course.size() &lt;&lt; endl;
-    cout &lt;&lt; course.substr(0, 5) &lt;&lt; endl;
-    return 0;
-}
-          </code></pre>
-          <pre class="terminal mini" data-titre="Terminal" data-sortie="string_object.cpp"><code class="nohighlight" data-noescape>19
-Progr</code></pre>
-        </div>
-        <ul class="dense">
-          <li><code>course</code> est un <strong>objet</strong> de type <code>string</code></li>
-          <li>Il contient des <strong>données</strong> : les caractères du texte</li>
-          <li>Il sait faire des <strong>actions</strong> : <code>size()</code> donne sa longueur, <code>substr()</code> extrait un morceau</li>
-          <li>On appelle une action avec un <strong>point</strong>, comme <code>"texte".upper()</code> en Python</li>
-          <li>Vous l'utilisez sans savoir comment il marche à l'intérieur : l'objet <strong>cache sa complexité</strong></li>
-        </ul>
-      </div>
-    </div>
   </section>
 
   <section>
@@ -547,7 +412,7 @@ int main() {
       <div class="colonnes texte-code">
         <div>
           <p>La bibliothèque limite les emprunts à <strong>5 livres</strong> par carte. Mais rien n'empêche d'écrire n'importe quoi :</p>
-          <pre data-titre="Dans main"><code class="language-plaintext">card.borrowedBooks = 42;
+          <pre data-titre="Dans main"><code class="language-cpp">card.borrowedBooks = 42;
 card.borrowedBooks = -3;</code></pre>
           <p>Le programme accepte ces valeurs absurdes. Chaque développeur qui utilise la classe doit penser à vérifier… et il finira par oublier.</p>
         </div>
@@ -661,7 +526,7 @@ int main() {
     <h2>Accesseurs, mutateurs et méthodes <code>const</code></h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre data-titre="Extrait d'une classe Student"><code class="language-plaintext">private:
+        <pre data-titre="Extrait d'une classe Student"><code class="language-cpp">private:
     int age;
 
 public:
@@ -670,7 +535,7 @@ public:
     }
 
     void setAge(int newAge) {   // mutateur
-        if (newAge >= 15 &amp;&amp; newAge &lt;= 99) {
+        if (newAge &gt;= 15 &amp;&amp; newAge &lt;= 99) {
             age = newAge;
         }
     }</code></pre>
@@ -684,101 +549,14 @@ public:
     </div>
   </section>
 
-  <section class="haut">
-    <h2>Qu'affiche ce programme ?</h2>
-    <div class="corps">
-      <div class="colonnes code-double">
-        <pre data-titre="quiz_2.cpp (1/2)"><code class="language-cpp" data-trim>
-#include &lt;iostream&gt;
-using namespace std;
-
-class Course {
-private:
-    int grade = 10;
-
-public:
-    void setGrade(int newGrade) {
-        if (newGrade &gt;= 0 &amp;&amp; newGrade &lt;= 20) {
-            grade = newGrade;
-        }
-    }
-
-    int getGrade() const {
-        return grade;
-    }
-};
-        </code></pre>
-        <div>
-          <pre data-titre="quiz_2.cpp (2/2)"><code class="language-cpp" data-trim>
-int main() {
-    Course math;
-    math.setGrade(25);
-    cout &lt;&lt; math.getGrade() &lt;&lt; endl;
-    math.setGrade(16);
-    cout &lt;&lt; math.getGrade() &lt;&lt; endl;
-    return 0;
-}
-          </code></pre>
-          <div class="reponse fragment"><code>10</code> : 25 est hors de [0, 20], le mutateur l'ignore et la note de départ reste</div>
-          <div class="reponse fragment"><code>16</code> : la valeur est valide, elle remplace l'ancienne</div>
-          <div class="reponse fragment">Et <code>math.grade = 16;</code> dans <code>main</code> ? <strong>Erreur de compilation</strong> : <code>grade</code> est privé</div>
-        </div>
-      </div>
-      <pre class="terminal" data-sortie="quiz_2.cpp" style="display: none;"><code class="nohighlight" data-noescape>10
-16</code></pre>
-    </div>
-  </section>
-
-  <section>
-    <h2>À vous : la classe <code>Timetable</code></h2>
-    <div class="corps">
-      <p>Dans un fichier <code>timetable.cpp</code>, écrivez une classe <code>Timetable</code> (emploi du temps de la semaine) :</p>
-      <ul class="dense">
-        <li>un attribut privé <code>hours</code> (nombre d'heures de cours, 0 au départ) ;</li>
-        <li>une méthode <code>addCourse(int duration)</code> qui ajoute la durée seulement si elle est comprise entre 1 et 4 heures <strong>et</strong> si le total ne dépasse pas 35 heures. Elle renvoie <code>true</code> si le cours est ajouté, <code>false</code> sinon ;</li>
-        <li>un accesseur <code>getHours()</code> constant.</li>
-      </ul>
-      <p class="dense">Dans <code>main</code>, ajoutez un cours de 3 h, un de 6 h (refusé) et un de 4 h, puis affichez le total : <code>7</code>.</p>
-      <div class="encadre marine">Compilez avec <code>g++ -std=c++17 -Wall timetable.cpp -o timetable</code>, puis lancez <code>./timetable</code>.</div>
-    </div>
-    <aside class="notes">
-      Correction : if (duration &lt; 1 || duration &gt; 4 || hours + duration &gt; 35) return false; hours += duration; return true;
-      Pour Versailles : un volontaire partage son écran pour montrer sa solution.
-    </aside>
-  </section>
-
-  <!-- ================================================================== -->
-  <!-- #4 CONSTRUCTEURS ET DESTRUCTEUR                                    -->
-  <!-- ================================================================== -->
   <section data-layout="section">
     <div class="numero">#4</div>
     <h2>Constructeurs et destructeur</h2>
     <div class="sous-titre">Classes et objets</div>
   </section>
 
-  <section>
-    <h2>Le constructeur</h2>
-    <div class="corps">
-      <div class="colonnes texte-code">
-        <ul class="dense">
-          <li>Le <strong>constructeur</strong> est appelé <strong>automatiquement</strong> à la création de chaque objet, comme <code>__init__</code> en Python</li>
-          <li>Il porte <strong>le nom de la classe</strong> et n'a <strong>aucun type de retour</strong>, pas même <code>void</code></li>
-          <li>Après les deux-points, la <strong>liste d'initialisation</strong> donne leur valeur de départ aux attributs</li>
-          <li>Sans constructeur, un attribut <code>int</code> contient une valeur <strong>imprévisible</strong> : une source de bugs classique en C++</li>
-        </ul>
-        <div>
-          <pre data-titre="Le constructeur de LibraryCard"><code class="language-plaintext">LibraryCard(string newOwner)
-    : owner(newOwner), borrowedBooks(0) {
-}</code></pre>
-          <pre data-titre="Création d'objets dans main"><code class="language-plaintext">LibraryCard manonCard("Manon");
-LibraryCard cosmoCard("Cosmo");</code></pre>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="haut">
-    <h2>Le constructeur en action</h2>
+    <h2>Le constructeur</h2>
     <div class="corps">
       <div class="colonnes code-double">
         <pre data-titre="card_v4.cpp (1/2)"><code class="language-cpp" data-trim>
@@ -818,42 +596,20 @@ Carte de Cosmo
 Manon : 0 livre(s)
 Cosmo : 0 livre(s)</code></pre>
           <ul class="legende-code">
-            <li>Le message du constructeur s'affiche <strong>à la création</strong> de chaque carte</li>
-            <li>Chaque carte commence avec 0 livre : impossible d'oublier de l'initialiser</li>
+            <li>Appelé <strong>automatiquement</strong> à chaque création d'objet, comme <code>__init__</code> en Python</li>
+            <li>Même nom que la classe, <strong>aucun type de retour</strong>, pas même <code>void</code></li>
+            <li>Après les deux-points, la <strong>liste d'initialisation</strong> donne leur valeur de départ aux attributs</li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section>
+  <section class="haut">
     <h2>Plusieurs constructeurs</h2>
     <div class="corps">
-      <div class="colonnes texte-code">
-        <ul class="dense">
-          <li>Une classe peut avoir <strong>plusieurs constructeurs</strong> avec des paramètres différents. C'est la <strong>surcharge</strong></li>
-          <li>Le compilateur choisit le bon selon les arguments donnés à la création</li>
-          <li>Le constructeur <strong>sans paramètre</strong> est le <strong>constructeur par défaut</strong>. On crée l'objet sans parenthèses : <code>LibraryCard guest;</code></li>
-          <li>Le constructeur <strong>vérifie</strong> les valeurs : l'objet est cohérent dès sa naissance</li>
-        </ul>
-        <pre data-titre="Deux constructeurs"><code class="language-plaintext">LibraryCard()
-    : owner("Visiteur"), borrowedBooks(0) {
-}
-
-LibraryCard(string newOwner, int books)
-    : owner(newOwner), borrowedBooks(0) {
-    if (books &gt;= 0 &amp;&amp; books &lt;= 5) {
-        borrowedBooks = books;
-    }
-}</code></pre>
-      </div>
-    </div>
-  </section>
-
-  <section class="haut">
-    <h2>Plusieurs constructeurs en action</h2>
-    <div class="corps">
       <div class="colonnes code-double">
+        <div>
         <pre data-titre="card_v5.cpp (1/2)"><code class="language-cpp" data-trim>
 #include &lt;iostream&gt;
 #include &lt;string&gt;
@@ -863,12 +619,10 @@ class LibraryCard {
 private:
     string owner;
     int borrowedBooks;
-
 public:
     LibraryCard()
         : owner("Visiteur"), borrowedBooks(0) {
     }
-
     LibraryCard(string newOwner, int books)
         : owner(newOwner), borrowedBooks(0) {
         if (books &gt;= 0 &amp;&amp; books &lt;= 5) {
@@ -876,6 +630,10 @@ public:
         }
     }
         </code></pre>
+          <ul class="legende-code">
+            <li>Plusieurs constructeurs : la <strong>surcharge</strong>. Sans paramètre : le <strong>constructeur par défaut</strong></li>
+          </ul>
+        </div>
         <div>
           <pre data-titre="card_v5.cpp (2/2)"><code class="language-cpp" data-trim>
     void display() const {
@@ -960,63 +718,6 @@ Fin du main
     </div>
   </section>
 
-  <section class="haut">
-    <h2>Qu'affiche ce programme ?</h2>
-    <div class="corps">
-      <div class="colonnes code-double">
-        <div>
-          <pre data-titre="quiz_3.cpp (1/2)"><code class="language-cpp" data-trim>
-#include &lt;iostream&gt;
-#include &lt;string&gt;
-using namespace std;
-
-class Badge {
-private:
-    string name;
-
-public:
-    Badge(string newName) : name(newName) {
-        cout &lt;&lt; "Bonjour " &lt;&lt; name &lt;&lt; endl;
-    }
-
-    ~Badge() {
-        cout &lt;&lt; "Au revoir " &lt;&lt; name &lt;&lt; endl;
-    }
-};
-          </code></pre>
-          
-        </div>
-        <div>
-          <pre data-titre="quiz_3.cpp (2/2)"><code class="language-cpp" data-trim>
-int main() {
-    Badge first("Chris");
-    for (int i = 0; i &lt; 2; i++) {
-        Badge visitor("Cosmo");
-    }
-    Badge last("Manon");
-    return 0;
-}
-          </code></pre>
-          <div class="reponse fragment"><code>Bonjour Chris</code></div>
-          <div class="reponse fragment"><code>Bonjour Cosmo</code> puis <code>Au revoir Cosmo</code>, <strong>deux fois</strong> : <code>visitor</code> est créé puis détruit à chaque tour de boucle</div>
-          <div class="reponse fragment"><code>Bonjour Manon</code></div>
-          <div class="reponse fragment"><code>Au revoir Manon</code> puis <code>Au revoir Chris</code> : à la fin de <code>main</code>, les objets sont détruits dans l'<strong>ordre inverse</strong> de leur création</div>
-        </div>
-      </div>
-      <pre class="terminal" data-sortie="quiz_3.cpp" style="display: none;"><code class="nohighlight" data-noescape>Bonjour Chris
-Bonjour Cosmo
-Au revoir Cosmo
-Bonjour Cosmo
-Au revoir Cosmo
-Bonjour Manon
-Au revoir Manon
-Au revoir Chris</code></pre>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <!-- #5 SÉPARER EN FICHIERS                                             -->
-  <!-- ================================================================== -->
   <section data-layout="section">
     <div class="numero">#5</div>
     <h2>Séparer une classe en deux fichiers</h2>
@@ -1230,28 +931,6 @@ int main() {
   </section>
 
   <section class="haut">
-    <h2>La référence constante</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre data-titre="Extrait"><code class="language-plaintext">void showWallet(const Wallet&amp; wallet) {
-    cout &lt;&lt; wallet.getCoins() &lt;&lt; endl;
-    // wallet.spend(2);   ← refusé
-}</code></pre>
-        <ul class="dense">
-          <li>Pour une fonction qui ne fait que <strong>lire</strong> un objet : une <strong>référence constante</strong>, <code>const Wallet&amp;</code></li>
-          <li>Pas de copie, et le compilateur garantit que l'objet n'est <strong>pas modifié</strong>. Seules les méthodes <code>const</code> sont permises</li>
-        </ul>
-      </div>
-      <table class="dense" style="margin-top: 6px;">
-        <tr><th>Paramètre</th><th>Copie ?</th><th>Modifie l'original ?</th><th>Usage</th></tr>
-        <tr><td><code>Wallet wallet</code></td><td>oui</td><td>non</td><td>petits types : <code>int</code>, <code>double</code>, <code>bool</code></td></tr>
-        <tr><td><code>Wallet&amp; wallet</code></td><td>non</td><td><strong>oui</strong></td><td>la fonction doit modifier l'objet</td></tr>
-        <tr><td><code>const Wallet&amp; wallet</code></td><td>non</td><td>non</td><td>la fonction lit seulement l'objet</td></tr>
-      </table>
-    </div>
-  </section>
-
-  <section class="haut">
     <h2>Un objet dans un objet</h2>
     <div class="corps">
       <div class="colonnes code-texte">
@@ -1399,7 +1078,7 @@ int main() {
         <tr><td>Constructeur</td><td>nom de la classe, sans type de retour, liste d'initialisation <code>: owner(newOwner)</code></td></tr>
         <tr><td>Destructeur</td><td><code>~LibraryCard()</code>, appelé à la fin du bloc où l'objet est créé</td></tr>
         <tr><td>Deux fichiers</td><td><code>.hpp</code> (déclaration, <code>#pragma once</code>) et <code>.cpp</code> (définitions avec <code>LibraryCard::</code>)</td></tr>
-        <tr><td>Paramètre objet</td><td><code>Wallet&amp;</code> pour modifier, <code>const Wallet&amp;</code> pour lire</td></tr>
+        <tr><td>Paramètre objet</td><td><code>Wallet&amp; wallet</code> : la fonction agit sur l'objet lui-même, sans copie</td></tr>
       </table>
     </div>
   </section>
