@@ -56,36 +56,6 @@
   </section>
 
   <section>
-    <h2>Le problème : du code en double</h2>
-    <div class="corps">
-      <div class="colonnes">
-        <pre data-titre="Student"><code class="language-plaintext">class Student {
-private:
-    string name;
-    string email;
-    string group;
-public:
-    void introduce() const;
-    void study() const;
-};</code></pre>
-        <pre data-titre="Teacher"><code class="language-plaintext">class Teacher {
-private:
-    string name;
-    string email;
-    string subject;
-public:
-    void introduce() const;
-    void teach() const;
-};</code></pre>
-      </div>
-      <ul class="dense">
-        <li><code>name</code>, <code>email</code> et <code>introduce()</code> sont écrits <strong>deux fois</strong> : chaque correction devra être faite deux fois</li>
-        <li>Un étudiant <strong>est une</strong> personne, un professeur <strong>est une</strong> personne : ce qu'ils ont en commun peut aller dans une classe <code>Person</code></li>
-      </ul>
-    </div>
-  </section>
-
-  <section>
     <h2>Hériter d'une classe</h2>
     <div class="corps">
       <div class="colonnes texte-code">
@@ -308,111 +278,10 @@ int main() {
     </div>
   </section>
 
-  <section class="haut">
-    <h2>Qu'affiche ce programme ?</h2>
-    <div class="corps">
-      <div class="colonnes code-double">
-        <pre data-titre="quiz_1.cpp (1/2)"><code class="language-cpp" data-trim>
-#include &lt;iostream&gt;
-using namespace std;
-
-class Room {
-public:
-    void describe() const {
-        cout &lt;&lt; "Une salle" &lt;&lt; endl;
-    }
-};
-
-class Lab : public Room {
-public:
-    void describe() const {
-        cout &lt;&lt; "Une salle de TP" &lt;&lt; endl;
-    }
-};
-        </code></pre>
-        <div>
-          <pre data-titre="quiz_1.cpp (2/2)"><code class="language-cpp" data-trim>
-int main() {
-    Room room;
-    Lab lab;
-    room.describe();
-    lab.describe();
-    lab.Room::describe();
-    return 0;
-}
-          </code></pre>
-          <div class="reponse fragment"><code>Une salle</code> : <code>room</code> est une <code>Room</code></div>
-          <div class="reponse fragment"><code>Une salle de TP</code> : <code>Lab</code> redéfinit <code>describe()</code></div>
-          <div class="reponse fragment"><code>Une salle</code> : <code>Room::</code> demande explicitement la version de la mère</div>
-        </div>
-      </div>
-      <pre class="terminal" data-sortie="quiz_1.cpp" style="display: none;"><code class="nohighlight" data-noescape>Une salle
-Une salle de TP
-Une salle</code></pre>
-    </div>
-  </section>
-
-  <section>
-    <h2>À vous : les cours en ligne</h2>
-    <div class="corps">
-      <p>Dans un fichier <code>courses.cpp</code> :</p>
-      <ul class="dense">
-        <li>une classe <code>Course</code> (un cours) avec deux attributs <code>protected</code>, <code>name</code> et <code>hours</code>, un constructeur et une méthode <code>describe()</code> qui affiche <code>Algorithmique : 12 h</code> ;</li>
-        <li>une classe <code>OnlineCourse</code> qui hérite de <code>Course</code>, avec un attribut <code>platform</code> en plus ;</li>
-        <li>sa méthode <code>describe()</code> appelle celle de <code>Course</code>, puis affiche <code>En ligne sur Teams</code>.</li>
-      </ul>
-      <p class="dense">Dans <code>main</code>, créez un cours « Algorithmique » de 12 h et un cours en ligne « Anglais » de 20 h sur Teams, puis appelez <code>describe()</code> sur chacun.</p>
-      <div class="encadre marine">Pour valider : le constructeur d'<code>OnlineCourse</code> appelle celui de <code>Course</code> et aucun attribut n'est recopié.</div>
-    </div>
-    <aside class="notes">
-      Correction : OnlineCourse(string n, int h, string p) : Course(n, h), platform(p) {} ; describe() { Course::describe(); cout &lt;&lt; "En ligne sur " &lt;&lt; platform; }
-    </aside>
-  </section>
-
-  <!-- ================================================================== -->
-  <!-- #3 L'HÉRITAGE MULTIPLE                                             -->
-  <!-- ================================================================== -->
   <section data-layout="section">
     <div class="numero">#3</div>
     <h2>L'héritage multiple</h2>
     <div class="sous-titre">Héritage et polymorphisme</div>
-  </section>
-
-  <section>
-    <h2>Deux classes mères</h2>
-    <div class="corps">
-      <div class="colonnes texte-code">
-        <ul class="dense">
-          <li>En C++, une classe peut hériter de <strong>plusieurs</strong> classes à la fois : c'est l'<strong>héritage multiple</strong></li>
-          <li>Un étudiant en alternance <strong>est un</strong> étudiant <strong>et</strong> un salarié : il hérite de ce que savent faire les deux</li>
-          <li>Les classes mères sont séparées par une virgule</li>
-          <li>Le constructeur appelle <strong>les deux</strong> constructeurs mères</li>
-        </ul>
-        <div>
-          <div class="schema">
-            <div class="ligne">
-              <div class="boite">
-                <div class="nom">Student</div>
-                <div class="membres">school<br>study()</div>
-              </div>
-              <div class="boite">
-                <div class="nom">Employee</div>
-                <div class="membres">company<br>work()</div>
-              </div>
-            </div>
-            <div class="fleche">▲ hérite des deux ▲</div>
-            <div class="ligne">
-              <div class="boite ambre">
-                <div class="nom">Apprentice</div>
-                <div class="membres">week()</div>
-              </div>
-            </div>
-          </div>
-          <pre data-titre="Syntaxe" style="margin-top: 14px;"><code class="language-plaintext">class Apprentice : public Student,
-                   public Employee { … };</code></pre>
-        </div>
-      </div>
-    </div>
   </section>
 
   <section class="haut">
@@ -492,36 +361,13 @@ Travail chez Atelier Nova</code></pre>
           <ul class="dense">
             <li><code>Apprentice</code> peut appeler <code>study()</code>, héritée de <code>Student</code>, et <code>work()</code>, héritée d'<code>Employee</code></li>
             <li>Les constructeurs mères sont appelés dans l'ordre où les classes sont <strong>déclarées</strong> après les deux-points</li>
+            <li>Pièges : deux méthodes de même nom dans les mères rendent l'appel <strong>ambigu</strong> (on précise <code>cosmo.Student::display()</code>) ; deux mères qui héritent d'un même ancêtre le contiennent deux fois (<strong>losange</strong>). Préférez une seconde mère qui apporte une <strong>capacité</strong> indépendante</li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section>
-    <h2>Les pièges de l'héritage multiple</h2>
-    <div class="corps">
-      <div class="colonnes">
-        <div class="carte">
-          <h3>Deux méthodes de même nom</h3>
-          <p>Si <code>Student</code> et <code>Employee</code> ont toutes les deux une méthode <code>display()</code>, l'appel <code>cosmo.display()</code> est <strong>ambigu</strong> : erreur de compilation.</p>
-          <p>Solutions : préciser la classe, <code>cosmo.Student::display();</code>, ou redéfinir <code>display()</code> dans <code>Apprentice</code>.</p>
-        </div>
-        <div class="carte">
-          <h3>Le problème du losange</h3>
-          <p>Si <code>Student</code> et <code>Employee</code> héritent toutes les deux de <code>Person</code>, un <code>Apprentice</code> contient <strong>deux</strong> parties <code>Person</code>, donc deux noms.</p>
-          <p class="petit muet">C++ le résout avec l'<a href="https://cppreference.com/w/cpp/language/derived_class.html" target="_blank">héritage virtuel</a>, hors programme.</p>
-        </div>
-      </div>
-      <div class="encadre marine" style="margin-top: 16px;">
-        Conseil : réservez l'héritage multiple aux cas où la seconde classe mère apporte une <strong>capacité</strong> indépendante (savoir lancer des sorts, savoir s'afficher…), sans ancêtre commun avec la première.
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <!-- #4 LE POLYMORPHISME                                                -->
-  <!-- ================================================================== -->
   <section data-layout="section">
     <div class="numero">#4</div>
     <h2>Le polymorphisme</h2>
@@ -652,60 +498,6 @@ Professeur Chris</code></pre>
     </div>
   </section>
 
-  <section class="haut">
-    <h2>Qu'affiche ce programme ?</h2>
-    <div class="corps">
-      <div class="colonnes code-double">
-        <pre data-titre="quiz_2.cpp (1/2)"><code class="language-cpp" data-trim>
-#include &lt;iostream&gt;
-using namespace std;
-
-class Message {
-public:
-    virtual void send() const {
-        cout &lt;&lt; "Message" &lt;&lt; endl;
-    }
-};
-
-class Email : public Message {
-public:
-    void send() const override {
-        cout &lt;&lt; "E-mail" &lt;&lt; endl;
-    }
-};
-        </code></pre>
-        <div>
-          <pre data-titre="quiz_2.cpp (2/2)"><code class="language-cpp" data-trim>
-void sendCopy(Message message) {
-    message.send();
-}
-
-void sendRef(const Message&amp; message) {
-    message.send();
-}
-
-int main() {
-    Email email;
-    email.send();
-    sendCopy(email);
-    sendRef(email);
-    return 0;
-}
-          </code></pre>
-          <div class="reponse fragment"><code>E-mail</code> : appel direct sur un <code>Email</code></div>
-          <div class="reponse fragment"><code>Message</code> : la <strong>copie</strong> ne garde que la partie <code>Message</code> de l'objet</div>
-          <div class="reponse fragment"><code>E-mail</code> : référence et méthode virtuelle, c'est du polymorphisme</div>
-        </div>
-      </div>
-      <pre class="terminal" data-sortie="quiz_2.cpp" style="display: none;"><code class="nohighlight" data-noescape>E-mail
-Message
-E-mail</code></pre>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <!-- #5 LES COLLECTIONS D'OBJETS                                        -->
-  <!-- ================================================================== -->
   <section data-layout="section">
     <div class="numero">#5</div>
     <h2>Les collections d'objets</h2>
@@ -827,55 +619,6 @@ Je suis Cosmo</code></pre>
     </div>
   </section>
 
-  <section class="haut">
-    <h2><code>new</code>, <code>delete</code> et destructeur virtuel</h2>
-    <div class="corps">
-      <div class="colonnes code-double">
-        <div>
-          <pre data-titre="dynamic.cpp (1/2)"><code class="language-cpp" data-trim>
-#include &lt;iostream&gt;
-using namespace std;
-
-class Message {
-public:
-    virtual ~Message() {
-        cout &lt;&lt; "- Message" &lt;&lt; endl;
-    }
-};
-
-class Email : public Message {
-public:
-    ~Email() override {
-        cout &lt;&lt; "- Email" &lt;&lt; endl;
-    }
-};
-          </code></pre>
-          
-        </div>
-        <div>
-          <pre data-titre="dynamic.cpp (2/2)"><code class="language-cpp" data-trim>
-int main() {
-    Message* message = new Email();
-    delete message;
-    return 0;
-}
-          </code></pre>
-          <pre class="terminal mini" data-titre="Terminal" data-sortie="dynamic.cpp"><code class="nohighlight" data-noescape>- Email
-- Message</code></pre>
-          <ul class="legende-code">
-            <li><code>new</code> crée un objet qui survit à la fin du bloc et renvoie son adresse</li>
-            <li><strong>Autant de <code>delete</code> que de <code>new</code></strong>, sinon la mémoire n'est jamais libérée : c'est une <strong>fuite de mémoire</strong></li>
-            <li>Sans <code>virtual</code> devant <code>~Message()</code>, la partie <code>Email</code> ne serait pas détruite : une classe mère polymorphe a <strong>toujours</strong> un destructeur virtuel</li>
-            <li>En C++ moderne, <a href="https://cppreference.com/w/cpp/memory/unique_ptr.html" target="_blank"><code>std::unique_ptr</code></a> détruit l'objet tout seul</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <!-- #6 LES CLASSES ABSTRAITES                                          -->
-  <!-- ================================================================== -->
   <section data-layout="section">
     <div class="numero">#6</div>
     <h2>Les classes abstraites</h2>
@@ -946,6 +689,7 @@ public:
           <ul class="legende-code">
             <li><code>display()</code> n'est pas virtuelle, mais elle appelle <code>score()</code>, qui l'est : chaque évaluation affiche sa propre note</li>
             <li><code>Exam</code> écrit <code>score()</code> : elle n'est plus abstraite, on peut créer des examens</li>
+            <li><code>virtual ~Evaluation()</code> : une classe mère polymorphe a <strong>toujours</strong> un destructeur virtuel, pour que la partie fille soit détruite aussi</li>
           </ul>
         </div>
       </div>
